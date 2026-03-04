@@ -1,0 +1,542 @@
+{
+  "info": {
+    "name": "Farm Equipment Rental API",
+    "description": "Complete API collection for farm equipment rental system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Farmer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Farmer\",\n  \"email\": \"farmer@example.com\",\n  \"phone\": \"1234567890\",\n  \"password\": \"password123\",\n  \"role\": \"farmer\",\n  \"location\": {\n    \"coordinates\": [31.0492, -17.8252],\n    \"address\": \"123 Farm Road\",\n    \"city\": \"Harare\",\n    \"country\": \"Zimbabwe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Owner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Equipment Owner\",\n  \"email\": \"owner@example.com\",\n  \"phone\": \"0987654321\",\n  \"password\": \"password123\",\n  \"role\": \"owner\",\n  \"location\": {\n    \"coordinates\": [31.0492, -17.8252],\n    \"address\": \"456 Equipment St\",\n    \"city\": \"Harare\",\n    \"country\": \"Zimbabwe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.data && response.data.token) {",
+                  "    pm.collectionVariables.set('token', response.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\",\n  \"phone\": \"1234567899\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/updatedetails",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "updatedetails"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipment",
+      "item": [
+        {
+          "name": "Get All Equipment",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/equipment?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipment"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "type",
+                  "value": "tractor",
+                  "disabled": true
+                },
+                {
+                  "key": "location",
+                  "value": "31.0492,-17.8252",
+                  "disabled": true
+                },
+                {
+                  "key": "radius",
+                  "value": "50",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Equipment",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/equipment/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipment", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "equipment_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Equipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Deere 5075E\",\n  \"type\": \"tractor\",\n  \"brand\": \"John Deere\",\n  \"model\": \"5075E\",\n  \"year\": 2022,\n  \"horsePower\": 75,\n  \"fuelType\": \"diesel\",\n  \"pricing\": {\n    \"hourlyRate\": 150,\n    \"dailyRate\": 1000,\n    \"perAcreRate\": 50,\n    \"operatorIncluded\": true,\n    \"operatorCharge\": 0,\n    \"fuelIncluded\": false,\n    \"transportCharge\": 100,\n    \"minimumHours\": 4\n  },\n  \"location\": {\n    \"coordinates\": [31.0492, -17.8252],\n    \"address\": \"Farm Equipment Center\",\n    \"city\": \"Harare\",\n    \"country\": \"Zimbabwe\"\n  },\n  \"serviceRadius\": 50,\n  \"suitableFor\": {\n    \"soilTypes\": [\"all\"],\n    \"operations\": [\"ploughing\", \"harrowing\", \"cultivation\"]\n  },\n  \"condition\": \"excellent\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipment"]
+            }
+          }
+        },
+        {
+          "name": "Update Equipment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pricing\": {\n    \"hourlyRate\": 160\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/equipment/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipment", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "equipment_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Equipment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/equipment/owner/my-equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipment", "owner", "my-equipment"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"equipment\": \"equipment_id_here\",\n  \"farmDetails\": {\n    \"location\": {\n      \"coordinates\": [31.1234, -17.7890],\n      \"address\": \"My Farm, Rural Area\",\n      \"city\": \"Marondera\"\n    },\n    \"areaInAcres\": 25,\n    \"soilType\": \"clay\",\n    \"terrainType\": \"slightly-sloped\",\n    \"currentCondition\": \"moist\",\n    \"cropType\": \"maize\"\n  },\n  \"serviceType\": \"ploughing\",\n  \"serviceDescription\": \"Need to prepare land for planting season\",\n  \"schedule\": {\n    \"requestedDate\": \"2026-01-15T08:00:00.000Z\",\n    \"estimatedHours\": 10,\n    \"preferredTimeSlot\": \"full-day\"\n  },\n  \"requirements\": {\n    \"operatorNeeded\": true,\n    \"fuelProvided\": false,\n    \"specialInstructions\": \"Please arrive by 7 AM\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bookings?status=pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Single Booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "booking_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Respond to Booking (Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"message\": \"Confirmed! I'll be there on the requested date.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings/:id/respond",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", ":id", "respond"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "booking_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Complete Booking",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"actualHours\": 9.5,\n  \"fuelUsed\": 45,\n  \"notesFromOperator\": \"Work completed successfully. Soil condition was good.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings/:id/complete",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", ":id", "complete"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "booking_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Weather conditions not suitable\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings/:id/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", ":id", "cancel"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "booking_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Booking Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/bookings/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["bookings", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking\": \"booking_id_here\",\n  \"rating\": 5,\n  \"detailedRatings\": {\n    \"equipment\": 5,\n    \"service\": 5,\n    \"communication\": 4,\n    \"punctuality\": 5,\n    \"value\": 5\n  },\n  \"title\": \"Excellent Service!\",\n  \"comment\": \"The tractor was in perfect condition and the operator was very professional. Highly recommended!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["reviews"]
+            }
+          }
+        },
+        {
+          "name": "Get User Reviews",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reviews/user/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["reviews", "user", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "user_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Equipment Reviews",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reviews/equipment/:equipmentId",
+              "host": ["{{baseUrl}}"],
+              "path": ["reviews", "equipment", ":equipmentId"],
+              "variable": [
+                {
+                  "key": "equipmentId",
+                  "value": "equipment_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reviews/my-reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["reviews", "my-reviews"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
