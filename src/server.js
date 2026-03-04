@@ -90,7 +90,8 @@ app.use((req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 4000;
+const HOST = '0.0.0.0';
 
 // Wrap express app in a raw HTTP server so Socket.IO can share it
 const server = http.createServer(app);
@@ -110,7 +111,9 @@ socketService.init(io);
 // Attach io to app for use in controllers via req.app.get('io')
 app.set('io', io);
 
-server.listen(PORT, () => {
+
+
+server.listen(PORT,HOST, () => {
   console.log(`
     ╔═══════════════════════════════════════════════╗
     ║  Farm Equipment Rental API Server            ║
