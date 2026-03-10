@@ -3,8 +3,11 @@ const mongoose = require('mongoose');
 const reviewSchema = new mongoose.Schema({
   booking: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Booking',
-    required: true
+    ref: 'Booking'
+  },
+  farmJob: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'FarmJob'
   },
   reviewer: {
     type: mongoose.Schema.Types.ObjectId,
@@ -60,7 +63,6 @@ const reviewSchema = new mongoose.Schema({
   },
   comment: {
     type: String,
-    required: true,
     maxlength: 1000
   },
   images: [{
@@ -89,8 +91,10 @@ const reviewSchema = new mongoose.Schema({
   timestamps: true
 });
 
-// Ensure one review per user per booking
-reviewSchema.index({ booking: 1, reviewer: 1 }, { unique: true });
+// Ensure one review per user per booking/job
+// Note: Uniqueness is validated in the controller to support both bookings and farm jobs
+reviewSchema.index({ booking: 1, reviewer: 1 });
+reviewSchema.index({ farmJob: 1, reviewer: 1 });
 
 // Update user and equipment ratings after review
 reviewSchema.statics.updateRatings = async function(revieweeId, equipmentId) {

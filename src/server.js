@@ -53,6 +53,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/equipment', require('./routes/equipment'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api/farmJob', require('./routes/farmJob'));
 
 // Health check route
 app.get('/health', (req, res) => {
@@ -74,6 +75,7 @@ app.get('/', (req, res) => {
       equipment: '/api/equipment',
       bookings: '/api/bookings',
       reviews: '/api/reviews',
+      farmJob: '/api/farmJob',
       health: '/health'
     }
   });
@@ -119,7 +121,7 @@ server.listen(PORT,HOST, () => {
     ║  Farm Equipment Rental API Server            ║
     ║  Environment: ${process.env.NODE_ENV || 'development'}                      ║
     ║  Port: ${PORT}                                  ║
-    ║  URL: http://localhost:${PORT}                 ║
+    ║  URL: ${HOST} :${PORT}                 ║
     ╚═══════════════════════════════════════════════╝
   `);
 });

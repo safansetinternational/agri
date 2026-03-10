@@ -26,6 +26,10 @@ const equipmentSchema = new mongoose.Schema({
       'other'
     ]
   },
+  category: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'FarmCategory'
+  },
   brand: {
     type: String,
     required: true

@@ -75,6 +75,15 @@ const userSchema = new mongoose.Schema({
       default: 0
     }
   },
+  // Farm categories for equipment owners
+  farmCategories: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'FarmCategory'
+  }],
+  isOnline: {
+    type: Boolean,
+    default: false
+  },
   resetPasswordToken: String,
   resetPasswordExpire: Date
 }, {
